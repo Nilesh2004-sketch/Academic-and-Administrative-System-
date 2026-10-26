@@ -1,0 +1,301 @@
+/* ========== Admin Login Page ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0a0a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background */
+.al-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(120, 40, 200, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(30, 60, 200, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(200, 30, 100, 0.1) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.al-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Left Panel ===== */
+.al-left {
+  flex: 1;
+  background: linear-gradient(135deg, #1a0533 0%, #0d1b4b 50%, #0a0a1a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px 50px;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.al-left::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(150, 50, 255, 0.2), transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.al-left::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(30, 100, 255, 0.2), transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.al-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.al-shield {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(150,50,255,0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.al-brand h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.al-brand p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.al-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.al-feature-item {
+  color: rgba(255,255,255,0.75);
+  font-size: 15px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.al-feature-item:hover {
+  background: rgba(150,50,255,0.15);
+  border-color: rgba(150,50,255,0.3);
+  transform: translateX(5px);
+}
+
+.al-back-link {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,0.4);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.al-back-link:hover {
+  color: #a78bfa;
+}
+
+/* ===== Right Panel ===== */
+.al-right {
+  width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(10, 10, 26, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.al-form-box {
+  width: 100%;
+  max-width: 380px;
+}
+
+.al-form-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.al-avatar {
+  font-size: 52px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.al-form-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.al-form-header p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* Input Groups */
+.al-input-group {
+  margin-bottom: 20px;
+}
+
+.al-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.al-input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.al-input-group input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.al-input-group input:focus {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.al-password-wrapper {
+  position: relative;
+}
+
+.al-password-wrapper input {
+  padding-right: 48px;
+}
+
+.al-eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.35);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.al-eye:hover { color: #a78bfa; }
+
+/* Submit Button */
+.al-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.al-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.al-btn:hover::before { opacity: 1; }
+.al-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+.al-btn:active { transform: translateY(0); }
+.al-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+.al-btn span { position: relative; z-index: 1; }
+
+/* Warning */
+.al-warning {
+  margin-top: 28px;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+  color: rgba(252, 165, 165, 0.8);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .al-container { flex-direction: column; }
+  .al-left { padding: 40px 30px; min-height: 300px; }
+  .al-right { width: 100%; padding: 30px 20px; }
+  .al-brand h1 { font-size: 30px; }
+}

@@ -1,0 +1,62 @@
+// components/AttendanceTab.jsx
+
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+const AttendanceTab = () => {
+  const [students, setStudents] = useState([]);
+
+  useEffect(() => {
+    axios.get('http://localhost:5000/api/students') // adjust if your route differs
+      .then(res => setStudents(res.data))
+      .catch(err => console.error(err));
+  }, []);
+
+  const handleAttendanceChange = (studentId, value) => {
+    // Call API to update attendance (backend should handle updating today's attendance)
+    axios.put(`http://localhost:5000/api/students/${studentId}/attendance`, {
+      status: value
+    })
+      .then(() => console.log("Attendance updated"))
+      .catch(err => console.error(err));
+  };
+
+  return (
+    <div>
+      <h2 className='font-bold text-xl mb-4'>Mark Attendance</h2>
+      <table className="table-auto w-full border">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className="px-4 py-2">Student Name</th>
+            <th className="px-4 py-2">Course</th>
+            <th className="px-4 py-2">Status</th>
+            <th className="px-4 py-2">Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student._id} className="text-center border-t">
+              <td className="px-4 py-2">{student.name}</td>
+              <td className="px-4 py-2">{student.course}</td>
+              <td className="px-4 py-2">
+                {
+                  student.attendance?.length > 0
+                    ? student.attendance[student.attendance.length - 1].status
+                    : 'Not Marked'
+                }
+              </td>
+              <td className="px-4 py-2">
+                <select defaultValue="Present" onChange={(e) => handleAttendanceChange(student._id, e.target.value)} className="border rounded px-2 py-1">
+                  <option value="Present">Present</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default AttendanceTab;

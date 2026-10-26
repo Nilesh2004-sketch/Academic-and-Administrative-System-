@@ -1,0 +1,11 @@
+# Student
+username = Nilesh@3011 / nmistry174@gmail.com  
+password = Nilesh@3011
+
+# Faculty
+username = aman_301105
+password = Nilesh@3011
+
+# Admin
+username = nileshmistry3011@gmail.com  
+password = Nilesh@3011
